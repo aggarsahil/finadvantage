@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '@clerk/clerk-react';
+import { apiUrl } from '../lib/api';
 
 export default function AdminDashboard() {
   const { getToken, isSignedIn } = useAuth();
@@ -19,7 +20,7 @@ export default function AdminDashboard() {
       setLoading(true);
       const token = await getToken();
 
-      const response = await fetch('http://localhost:5000/api/admin/users', {
+      const response = await fetch(apiUrl('/api/admin/users'), {
         headers: { 'Authorization': `Bearer ${token}` },
       });
 
@@ -41,7 +42,7 @@ export default function AdminDashboard() {
       const token = await getToken();
 
       const response = await fetch(
-        `http://localhost:5000/api/admin/users/${userId}/history`,
+        apiUrl(`/api/admin/users/${userId}/history`),
         {
           headers: { 'Authorization': `Bearer ${token}` },
         }

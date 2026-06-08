@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useAuth, useUser } from '@clerk/clerk-react';
+import { apiUrl } from '../lib/api';
 
 export function useAuthUser() {
   const { getToken, isLoaded, isSignedIn } = useAuth();
@@ -17,7 +18,7 @@ export function useAuthUser() {
       try {
         const token = await getToken();
 
-        const response = await fetch('http://localhost:5000/api/admin/users', {
+        const response = await fetch(apiUrl('/api/admin/users'), {
           headers: {
             'Authorization': `Bearer ${token}`,
           },

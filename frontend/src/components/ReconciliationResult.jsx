@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '@clerk/clerk-react';
+import { apiUrl } from '../lib/api';
 
 export default function ReconciliationResult({ ledgerData, statementData, ledgerFileName, statementFileName, onBack }) {
   const { getToken } = useAuth();
@@ -18,7 +19,7 @@ export default function ReconciliationResult({ ledgerData, statementData, ledger
       setLoading(true);
       const token = await getToken();
 
-      const response = await fetch('http://localhost:5000/api/reconcile/compare', {
+      const response = await fetch(apiUrl('/api/reconcile/compare'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

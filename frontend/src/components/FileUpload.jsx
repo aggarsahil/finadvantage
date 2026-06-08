@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useAuth } from '@clerk/clerk-react';
 import ReconciliationHistory from './ReconciliationHistory';
+import { apiUrl } from '../lib/api';
 
 export default function FileUpload({ onUploadComplete }) {
   const { getToken } = useAuth();
@@ -37,7 +38,7 @@ export default function FileUpload({ onUploadComplete }) {
       formData.append('file', file);
 
       const endpoint = type === 'ledger' ? '/api/upload/bank-ledger' : '/api/upload/bank-statement';
-      const response = await fetch(`http://localhost:5000${endpoint}`, {
+      const response = await fetch(apiUrl(endpoint), {
         method: 'POST',
         headers: { 'Authorization': `Bearer ${token}` },
         body: formData,

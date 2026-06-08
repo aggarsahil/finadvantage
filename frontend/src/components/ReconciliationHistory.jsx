@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '@clerk/clerk-react';
+import { apiUrl } from '../lib/api';
 
 export default function ReconciliationHistory() {
   const { getToken, isSignedIn } = useAuth();
@@ -17,7 +18,7 @@ export default function ReconciliationHistory() {
       setLoading(true);
       const token = await getToken();
 
-      const response = await fetch('http://localhost:5000/api/reconcile/history', {
+      const response = await fetch(apiUrl('/api/reconcile/history'), {
         headers: { 'Authorization': `Bearer ${token}` },
       });
 
