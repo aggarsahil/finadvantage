@@ -76,7 +76,9 @@ export default function ReconciliationResult({ ledgerData, statementData, ledger
       {result.matchedRecords?.length > 0 && (
         <div className="mt-8">
           <h3 className="text-lg font-semibold text-slate-700 mb-3">&#10003; Matched Records ({result.matched})</h3>
-          <div className="overflow-x-auto border border-slate-200 rounded-lg">
+
+          {/* Desktop table */}
+          <div className="hidden sm:block overflow-x-auto border border-slate-200 rounded-lg">
             <table className="w-full border-collapse text-sm">
               <thead className="bg-slate-100">
                 <tr>
@@ -87,7 +89,7 @@ export default function ReconciliationResult({ ledgerData, statementData, ledger
                 </tr>
               </thead>
               <tbody>
-                {result.matchedRecords.slice(0, 10).map((record, idx) => (
+                {result.matchedRecords.map((record, idx) => (
                   <tr key={idx} className="border-b border-slate-100 hover:bg-slate-50">
                     <td className="p-3 text-slate-600">{record.ledger.date}</td>
                     <td className="p-3 text-slate-600">{record.ledger.description}</td>
@@ -98,16 +100,36 @@ export default function ReconciliationResult({ ledgerData, statementData, ledger
               </tbody>
             </table>
           </div>
-          {result.matchedRecords.length > 10 && (
-            <p className="text-center text-slate-400 text-sm mt-2">... and {result.matchedRecords.length - 10} more</p>
-          )}
+
+          {/* Mobile cards */}
+          <div className="sm:hidden space-y-2">
+            {result.matchedRecords.map((record, idx) => (
+              <div key={idx} className="border border-slate-200 rounded-lg p-3 bg-white shadow-sm">
+                <div className="flex justify-between items-start mb-1">
+                  <span className="text-xs font-medium text-slate-700">{record.ledger.date}</span>
+                  <span className="text-xs text-emerald-600 font-semibold">Matched</span>
+                </div>
+                <p className="text-sm text-slate-600 truncate">{record.ledger.description}</p>
+                <div className="flex justify-between mt-1 text-sm">
+                  <span className="text-slate-500">Amount:</span>
+                  <span className="font-medium text-slate-700">{record.ledger.deposit || record.ledger.withdrawal}</span>
+                </div>
+                <div className="flex justify-between text-sm">
+                  <span className="text-slate-500">Balance:</span>
+                  <span className="text-slate-700">{record.ledger.balance}</span>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       )}
 
       {result.unmatchedRecords?.length > 0 && (
         <div className="mt-8">
           <h3 className="text-lg font-semibold text-slate-700 mb-3">&#10007; Unmatched Records ({result.unmatched})</h3>
-          <div className="overflow-x-auto border border-slate-200 rounded-lg">
+
+          {/* Desktop table */}
+          <div className="hidden sm:block overflow-x-auto border border-slate-200 rounded-lg">
             <table className="w-full border-collapse text-sm">
               <thead className="bg-slate-100">
                 <tr>
@@ -118,7 +140,7 @@ export default function ReconciliationResult({ ledgerData, statementData, ledger
                 </tr>
               </thead>
               <tbody>
-                {result.unmatchedRecords.slice(0, 10).map((record, idx) => (
+                {result.unmatchedRecords.map((record, idx) => (
                   <tr key={idx} className={`border-b border-slate-100 hover:bg-slate-50 ${record.type === 'ledger_only' ? 'bg-amber-50' : 'bg-red-50'}`}>
                     <td className="p-3 text-slate-600">{record.type === 'ledger_only' ? 'Ledger Only' : 'Statement Only'}</td>
                     <td className="p-3 text-slate-600">{record.record.date}</td>
@@ -129,9 +151,25 @@ export default function ReconciliationResult({ ledgerData, statementData, ledger
               </tbody>
             </table>
           </div>
-          {result.unmatchedRecords.length > 10 && (
-            <p className="text-center text-slate-400 text-sm mt-2">... and {result.unmatchedRecords.length - 10} more</p>
-          )}
+
+          {/* Mobile cards */}
+          <div className="sm:hidden space-y-2">
+            {result.unmatchedRecords.map((record, idx) => (
+              <div key={idx} className={`border rounded-lg p-3 shadow-sm ${record.type === 'ledger_only' ? 'border-amber-200 bg-amber-50' : 'border-red-200 bg-red-50'}`}>
+                <div className="flex justify-between items-start mb-1">
+                  <span className="text-xs font-medium text-slate-700">{record.record.date}</span>
+                  <span className={`text-xs font-semibold ${record.type === 'ledger_only' ? 'text-amber-700' : 'text-red-600'}`}>
+                    {record.type === 'ledger_only' ? 'Ledger Only' : 'Statement Only'}
+                  </span>
+                </div>
+                <p className="text-sm text-slate-600 truncate">{record.record.description}</p>
+                <div className="flex justify-between mt-1 text-sm">
+                  <span className="text-slate-500">Amount:</span>
+                  <span className="font-medium text-slate-700">{record.record.deposit || record.record.withdrawal}</span>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       )}
 

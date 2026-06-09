@@ -9,8 +9,6 @@ router.post('/compare', async (req, res) => {
     const { ledgerData, statementData, ledgerFileName, statementFileName } = req.body;
     const userId = req.user.id;
 
-    console.log('Compare request:', { hasLedger: !!ledgerData, hasStatement: !!statementData, ledgerIsArray: Array.isArray(ledgerData), statementIsArray: Array.isArray(statementData), ledgerLen: ledgerData?.length, statementLen: statementData?.length });
-
     if (!ledgerData || !statementData || !Array.isArray(ledgerData) || !Array.isArray(statementData)) {
       return res.status(400).json({ error: 'Invalid data provided' });
     }

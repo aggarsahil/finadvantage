@@ -31,7 +31,6 @@ export async function clerkAuth(req, res, next) {
     let name = decoded.given_name ? `${decoded.given_name} ${decoded.family_name || ''}`.trim() : null;
     if (!email || !name) {
       const clerkUser = await clerkClient.users.getUser(userId);
-      console.log('Clerk API user:', JSON.stringify({ id: clerkUser.id, email: clerkUser.primaryEmailAddress, firstName: clerkUser.firstName, lastName: clerkUser.lastName }));
       email = email || clerkUser.primaryEmailAddress?.emailAddress || `user_${userId}@placeholder.dev`;
       name = name || `${clerkUser.firstName || ''} ${clerkUser.lastName || ''}`.trim() || clerkUser.username || 'User';
     }
